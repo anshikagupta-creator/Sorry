@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Dhruv</title>
+
+<style>
+
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background:#050505;
+  font-family:Arial;
+}
+
+/* button */
+button{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px 20px;
+  border:none;
+  border-radius:25px;
+  background:#60a5fa;
+  color:black;
+  font-weight:bold;
+  cursor:pointer;
+  z-index:10;
+}
+
+/* bubble */
+.bubble{
+  position:absolute;
+  padding:8px 12px;
+  background:rgba(96,165,250,0.12);
+  border:1px solid rgba(96,165,250,0.4);
+  color:white;
+  border-radius:20px;
+  font-size:12px;
+  white-space:nowrap;
+  animation:floatUp 6s linear forwards;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) scale(0.8);
+    opacity:0;
+  }
+  20%{
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-120vh) scale(1.1);
+    opacity:0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<button onclick="start()">Anshika Apologies 🙏🏻</button>
+
+<script>
+
+let count = 0;
+let max = 2000; // controlled number (not instant spam)
+
+function start(){
+
+  let interval = setInterval(()=>{
+
+    if(count >= max){
+      clearInterval(interval);clearInterval(interval);
+      return;
+    }
+
+    createBubble();
+    count++;
+
+  }, 200); // slow natural flow
+
+}
+
+function createBubble(){
+
+  let bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.innerText = "Sorry Dhruv 🥺";
+
+  bubble.style.left = Math.random()*100 + "vw";
+  bubble.style.top = "100vh";
+
+  document.body.appendChild(bubble);
+
+  setTimeout(()=>{
+    bubble.remove();
+  },6000);
+
+}
+
+</script>
+
+</body>
+</html>
